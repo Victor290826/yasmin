@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="tela-login" class="tela-ativa">
+        <div class="caixa">
+            <h2 class="titulo">Minha Senha🎀</h2>
+            <p class="subtitulo">uma data especial</p>
+            <input id="visor" type="text" placeholder="• •/• •/• •" readonly>
+            <div class="teclado-grid">
+                <button class="btn-num">7</button>
+                <button class="btn-num">8</button>
+                <button class="btn-num">9</button>
+
+                <button class="btn-num">4</button>
+                <button class="btn-num">5</button>
+                <button class="btn-num">6</button>
+
+                <button class="btn-num">1</button>
+                <button class="btn-num">2</button>
+               <button class="btn-num">3</button>
+
+                <button id="btn-limpar">⌫</button>
+                <button class="btn-num">0</button>
+                <button id="btn-OK">OK</button>
+            </div>
+            <img src="imagens/senha.jpeg" alt="Imagem da Senha" class="foto-pin">
+        </div>
+    </div>
+    <div id="tela-menu" class="tela-inativa">
+        <div class="caixa">
+            <h2 class="titulo">Menu de Nós 2</h2>
+            <div class="foto-menu-card">
+                <img class="foto-menu" src="imagens/11.jpeg" alt="menu">
+                <img class="foto-menu" src="imagens/5.jpeg" alt="menu">
+            </div>
+            <div class="menu-grid">
+                <div class="card-menu" onclick="abrirTela('tela-memoria')">
+                    <div class="card-titulo">Memórias🎞️</div>
+                </div>
+                <div class="card-menu" onclick="abrirTela('jogoMemoria')">
+                    <div class="card-titulo">Jogo da Memória🧩</div>
+                </div>
+                <div class="card-menu" onclick="abrirTela('declaracao')">
+                    <div class="card-titulo">Carta💌</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="tela-memoria" class="tela-inativa">
+        <div class="caixa">
+            <button class="btn-voltar" onclick="abrirTela('tela-menu')">← Voltar</button>
+            <h2>Nossas Memórias</h2>
+            <p class="subtitulo">Navegue clicando nas fotos</p>
+        
+            <div class="carrosel">
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/1.jpeg" alt="Memória 1">
+                    <p>Tomando um Sorvetinho</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/2.jpeg" alt="Memória 1" >
+                    <p>Apreciando a vista no Belvedere</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/3.jpeg" alt="Memória 1">
+                    <p>Beijinho</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/4.jpeg" alt="Memória 1">
+                    <p>Obcecado nesse sorriso</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/5.jpeg" alt="Memória 1">
+                    <p>Fotinha no Espelho</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/6.jpeg" alt="Memória 1">
+                    <p>No CPA</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/7.jpeg" alt="Memória 1">
+                    <p>No Belvedere</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/8.jpeg" alt="Memória 1">
+                    <p>Tomando um Sorvetinho até sermos quase expulsos kkkk</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/9.jpeg" alt="Memória 1">
+                    <p>Juntinhoss</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/10.jpeg" alt="Memória 1">
+                    <p>Apreciando essa Beleza SURREAL</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/11.jpeg" alt="Memória 1">
+                    <p>Fazendo Nossas Donzelices kkk</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/12.jpeg" alt="Memória 1">
+                    <p>Juntinhos</p>
+                </div>
+                <div class="card-foto" onclick="proximaoFoto()">
+                    <img src="imagens/13.jpeg" alt="Memória 1">
+                    <p>Me Secando Até a Última Gota</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="jogoMemoria" class="tela-inativa">
+        <div class="caixa">
+            <button class="btn-voltar" onclick="abrirTela('tela-menu')">← Voltar</button>
+            <h2>Jogo da Memória</h2>
+            <p class="subtitulo">Clique nas cartas para encontrar os pares</p>
+            <div class="tabuleiro">
+                <div class="carta" data-pair="1"></div>
+                <div class="carta" data-pair="2"></div>
+                <div class="carta" data-pair="3"></div>
+                <div class="carta" data-pair="4"></div>
+                <div class="carta" data-pair="5"></div>
+                <div class="carta" data-pair="6"></div>
+                <div class="carta" data-pair="1"></div>
+                <div class="carta" data-pair="2"></div>
+                <div class="carta" data-pair="3"></div>
+                <div class="carta" data-pair="4"></div>
+                <div class="carta" data-pair="5"></div>
+                <div class="carta" data-pair="6"></div>
+            </div>
+        </div>
+    </div>
+    <div id="declaracao" class="tela-inativa">
+        <div class="caixa caixa-carta">
+            <!-- Parte 1: Envelope fechado (aparece primeiro) -->
+            <div id="envelope-fechado" onclick="abrirCarta()">
+                <span class="emoji-carta">💌</span>
+                <p class="subtitulo">Clique na carta para abrir</p>
+            </div>
+
+            <!-- Parte 2: Papel branco com o texto (começa escondido) -->
+            <div id="conteudo-carta" class="papel-carta" style="display: none;">
+                <button class="btn-voltar" onclick="abrirTela('tela-menu')">← Voltar</button>
+                <h2>Carta 💌</h2>
+                <p>Feliz Aniversário, meu amor! ❤️</p>
+                <p>
+                    Hoje é o dia dessa pessoa mais que especial, a gente se conheceu do absoluto nada, há tão pouco tempo,
+                    mas já gosto tanto de você.
+                </p>
+                <p>
+                    Que papai do céu abençoe muito a sua vida e que realize todos os seus desejos e suas metas, 
+                    saiba que pode contar comigo para o que der e vier.
+                </p>
+                <p>
+                    Que você continue sendo essa pessoa maravilhosa que você é, um pouco chata kkkkkkk, mas também 
+                    é meiga, divertida, engraçada, simpática, humilde, de família, cuidadosa, carinhosa, tem um sorriso lindo um cabelo maravilho e um olhar que encanta qualquer um
+                </p>
+                <p>
+                    Admiro muito a forma como você trata os outros, como me trata e a sua vontade de estudar, trabalhar, vencer na vida, o seu esforço, assim como eu, isso em você chamou muito
+                    a minha atenção, isso te torna ainda mais incrível e especial para mim.
+                </p>
+                <p>
+                    Muito obrigado por todos os momentos juntos, cada segundo com você é especial, 
+                    você é uma pessoa incrível, quero que tudo na sua vida dê certo, 
+                    estou aqui torcendo por você(Jajá estamos juntos novamente🫶🏽🤍).
+                </p>
+                <p class="assinatura">Com todo o meu amor,<br>Victor</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
