@@ -245,14 +245,14 @@ input[type="text"] {
     gap: 15px;
     max-width: 600px;
     width: 92%;
-    padding: 25px 20px;
+    padding: 20px 15px;
 }
 
 .papel-carta {
     width: 100%;
     background-color: var(--cor-branco);
     color: var(--cor-preto);
-    padding: 25px 20px;
+    padding: 20px 18px;
     border-radius: 15px;
     border: 1px solid #f8bbd0;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);

@@ -1,7 +1,20 @@
 const DATA_CORRETA = "06/12/26"; 
-const data_CORRETA = "06/12/2026"
+const data_CORRETA = "06/12/2026";
 const visor = document.getElementById("visor");
 const botoesNumericos = document.querySelectorAll(".btn-num");
+
+const musica = document.getElementById("musicaFundo");
+
+// Defina o início e o fim do trecho em SEGUNDOS
+const INICIO_TRECHO = 74; // Ex: começa em 1:14
+const FIM_TRECHO = 137;   // Ex: termina em 2:17
+
+// Quando a música passar do tempo final, volta para o início do trecho
+musica.addEventListener("timeupdate", () => {
+    if (musica.currentTime >= FIM_TRECHO) {
+        musica.currentTime = INICIO_TRECHO;
+    }
+});
 
 // Função para trocar entre qualquer tela do site
 function abrirTela(idTela) {
@@ -38,9 +51,12 @@ document.getElementById("btn-limpar").addEventListener("click", () => {
     }
 });
 
-// Verificar senha e ir para o menu
+// Verificar senha, tocar música e ir para o menu (UNIFICADO)
 document.getElementById("btn-OK").addEventListener("click", () => {
     if (visor.value === DATA_CORRETA || visor.value === data_CORRETA) {
+        musica.volume = 0.5;
+        musica.currentTime = INICIO_TRECHO; // Pula direto para o trecho
+        musica.play().catch((erro) => console.log("Erro ao tocar:", erro));
         abrirTela("tela-menu");
     } else {
         alert("Data incorreta! Tente novamente ❤️");
@@ -70,7 +86,7 @@ atualizarCarrossel();
 const tabuleiro = document.querySelector(".tabuleiro");
 const cartas = Array.from(document.querySelectorAll(".carta"));
 
-// Coloque aqui o caminho das 4 fotos (correspondentes ao data-pair="1", "2", "3", "4")
+// Coloque aqui o caminho das 6 fotos (correspondentes ao data-pair="1" até "6")
 const fotosPares = {
     "1": "imagens/1.jpeg",
     "2": "imagens/5.jpeg",
@@ -79,7 +95,6 @@ const fotosPares = {
     "5": "imagens/11.jpeg",
     "6": "imagens/6.jpeg"
 };
-
 
 let primeiraCarta = null;
 let segundaCarta = null;
@@ -148,6 +163,7 @@ function verificarPar() {
 function resetarJogada() {
     [primeiraCarta, segundaCarta, travarTabuleiro] = [null, null, false];
 }
+
 function abrirCarta() {
     document.getElementById("envelope-fechado").style.display = "none";
     document.getElementById("conteudo-carta").style.display = "flex";
@@ -155,28 +171,3 @@ function abrirCarta() {
 
 // Embaralha as cartas assim que a página carrega
 embaralharCartas();
-const musica = document.getElementById("musicaFundo");
-
-// Defina o início e o fim do trecho em SEGUNDOS
-const INICIO_TRECHO = 74; // Ex: começa em 0:45
-const FIM_TRECHO = 137;    // Ex: termina em 1:30
-
-// Quando a música passar do tempo final, volta para o início do trecho
-musica.addEventListener("timeupdate", () => {
-    if (musica.currentTime >= FIM_TRECHO) {
-        musica.currentTime = INICIO_TRECHO;
-    }
-});
-
-// No clique do botão OK (quando acertar a senha)
-document.getElementById("btn-OK").addEventListener("click", () => {
-    if (visor.value === DATA_CORRETA) {
-        musica.volume = 0.5;
-        musica.currentTime = INICIO_TRECHO; // Pula direto para o trecho
-        musica.play();
-        abrirTela("tela-menu");
-    } else {
-        alert("Data incorreta! Tente novamente ❤️");
-        visor.value = "";
-    }
-});
