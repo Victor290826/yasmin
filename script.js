@@ -155,3 +155,28 @@ function abrirCarta() {
 
 // Embaralha as cartas assim que a página carrega
 embaralharCartas();
+const musica = document.getElementById("musicaFundo");
+
+// Defina o início e o fim do trecho em SEGUNDOS
+const INICIO_TRECHO = 74; // Ex: começa em 0:45
+const FIM_TRECHO = 137;    // Ex: termina em 1:30
+
+// Quando a música passar do tempo final, volta para o início do trecho
+musica.addEventListener("timeupdate", () => {
+    if (musica.currentTime >= FIM_TRECHO) {
+        musica.currentTime = INICIO_TRECHO;
+    }
+});
+
+// No clique do botão OK (quando acertar a senha)
+document.getElementById("btn-OK").addEventListener("click", () => {
+    if (visor.value === DATA_CORRETA) {
+        musica.volume = 0.5;
+        musica.currentTime = INICIO_TRECHO; // Pula direto para o trecho
+        musica.play();
+        abrirTela("tela-menu");
+    } else {
+        alert("Data incorreta! Tente novamente ❤️");
+        visor.value = "";
+    }
+});

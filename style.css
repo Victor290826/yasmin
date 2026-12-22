@@ -67,10 +67,12 @@ input[type="text"] {
     border-radius: 5px;
     margin-bottom: 10px;
 }
-.caixa{
+.caixa {
     background-color: var(--cor-marfim);
-    padding: 20px 100px;
+    padding: 25px 25px;
     border-radius: 30px;
+    width: 92%;
+    max-width: 450px;
 }
 
 .teclado-grid {
@@ -166,6 +168,7 @@ input[type="text"] {
     color: white;
     font-size: 16px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 /* Jogo da Memória */
@@ -236,14 +239,20 @@ input[type="text"] {
     font-family: cursive;
 }
 .caixa-carta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
     max-width: 600px;
-    width: 90%;
+    width: 92%;
+    padding: 25px 20px;
 }
 
 .papel-carta {
+    width: 100%;
     background-color: var(--cor-branco);
     color: var(--cor-preto);
-    padding: 30px;
+    padding: 25px 20px;
     border-radius: 15px;
     border: 1px solid #f8bbd0;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
