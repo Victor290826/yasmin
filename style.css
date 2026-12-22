@@ -293,3 +293,21 @@ input[type="text"] {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.08); }
 }
+
+#btn-musica {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-rosa-choque);
+    background-color: var(--cor-branco);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -4,6 +4,7 @@ const visor = document.getElementById("visor");
 const botoesNumericos = document.querySelectorAll(".btn-num");
 
 const musica = document.getElementById("musicaFundo");
+const btnMusica = document.getElementById("btn-musica");
 
 // Defina o início e o fim do trecho em SEGUNDOS
 const INICIO_TRECHO = 74; // Ex: começa em 1:14
@@ -16,8 +17,19 @@ musica.addEventListener("timeupdate", () => {
     }
 });
 
+// Função para pausar ou retomar a música
+function alternarMusica() {
+    if (musica.paused) {
+        musica.play();
+        btnMusica.innerText = "🔊";
+    } else {
+        musica.pause();
+        btnMusica.innerText = "🔇";
+    }
+}
+
 // Função para trocar entre qualquer tela do site
-function abrirTela(idTela) {
+function abrirTela(idTela, salvarHistorico = true) {
     // Esconde todas as telas
     document.querySelectorAll(".tela-ativa").forEach((tela) => {
         tela.classList.remove("tela-ativa");
@@ -28,7 +40,22 @@ function abrirTela(idTela) {
     const telaDestino = document.getElementById(idTela);
     telaDestino.classList.remove("tela-inativa");
     telaDestino.classList.add("tela-ativa");
+
+    // Salva a tela no histórico para o botão "Voltar" do celular funcionar
+    if (salvarHistorico) {
+        history.pushState({ tela: idTela }, "", "#" + idTela);
+    }
 }
+
+// Escuta quando a pessoa aperta o botão "Voltar" do celular
+window.addEventListener("popstate", (evento) => {
+    if (evento.state && evento.state.tela) {
+        abrirTela(evento.state.tela, false);
+    } else {
+        // Se já estiver no menu ou tentar voltar demais, mantém no menu em vez de sair do site
+        abrirTela("tela-menu", false);
+    }
+});
 
 // Digitar números
 botoesNumericos.forEach((botao) => {
@@ -57,6 +84,8 @@ document.getElementById("btn-OK").addEventListener("click", () => {
         musica.volume = 0.5;
         musica.currentTime = INICIO_TRECHO; // Pula direto para o trecho
         musica.play().catch((erro) => console.log("Erro ao tocar:", erro));
+        btnMusica.style.display = "flex"; // Mostra o botão de música lá em cima
+        btnMusica.innerText = "🔊";
         abrirTela("tela-menu");
     } else {
         alert("Data incorreta! Tente novamente ❤️");
